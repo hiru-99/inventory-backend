@@ -1,0 +1,22 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Product {
+  id: Int!
+  name: String!
+  description: String
+  price: Float!
+  isActive: Boolean!
+}
+
+type Query {
+  products: [Product!]!
+  product(id: Int!): Product!
+}
+
+type Mutation {
+  createProduct(name: String!, description: String, price: Float!): Product!
+  updateProduct(id: Int!, name: String, description: String, price: Float): Product!
+  removeProduct(id: Int!): Boolean!
+}
