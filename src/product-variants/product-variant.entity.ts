@@ -17,10 +17,10 @@ export class ProductVariant {
   name: string;
 
   @Field(() => Product)
-  @ManyToOne(() => Product, (product) => product.variants)
+  @ManyToOne(() => Product, (product) => product.variants, {onDelete: 'CASCADE'})
   product: Product;
 
   @Field(() => [Stock], { nullable: true })
-  @OneToMany(() => Stock, (stock) => stock.variant)
+  @OneToMany(() => Stock, (stock) => stock.variant, {cascade:true})
   stocks: Stock[];
 }
