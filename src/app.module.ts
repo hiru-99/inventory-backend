@@ -7,6 +7,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
 import { ProductVariantsModule } from './product-variants/product-variants.module';
+import { StockModule } from './stock/stock.module';
 
 @Module({
   imports: [ProductsModule,
@@ -25,7 +26,8 @@ import { ProductVariantsModule } from './product-variants/product-variants.modul
       autoSchemaFile: join(process.cwd(), 'src/schema.gql'), // schema auto-generated
       playground: true, // enable GraphQL playground
     }),
-    ProductVariantsModule
+    ProductVariantsModule,
+    StockModule
   ],
   controllers: [AppController],
   providers: [AppService],

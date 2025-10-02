@@ -2,12 +2,26 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type Stock {
+  id: Int!
+  quantity: Int!
+  variant: ProductVariant!
+}
+
+type ProductVariant {
+  id: Int!
+  name: String!
+  product: Product!
+  stocks: [Stock!]
+}
+
 type Product {
   id: Int!
   name: String!
   description: String
   price: Float!
   isActive: Boolean!
+  variants: [ProductVariant!]
 }
 
 type Query {

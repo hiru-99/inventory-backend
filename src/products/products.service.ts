@@ -1,7 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Product } from './products.entity';
+
 
 @Injectable()
 export class ProductsService {
@@ -10,22 +11,31 @@ export class ProductsService {
     private readonly productRepository: Repository<Product>,
   ) {}
 
-  create(data: Partial<Product>): Promise<Product> {
+  async create(data: Partial<Product>): Promise<Product> {
     const product = this.productRepository.create(data);
     return this.productRepository.save(product);
   }
 
-  findAll(): Promise<Product[]> {
-    return this.productRepository.find();
+  async findAll(): Promise<Product[]> {
+    return this.productRepository.find({ 
+      relations: ['variants', 'variants.stocks'] });
   }
 
-  findOne(id: number): Promise<Product> {
-    return this.productRepository.findOneBy({ id });
+  async findOne(id: number): Promise<Product> {
+    const product = await this.productRepository.findOne({ 
+      where: { id }, 
+      relations: ['variants', 'variants.stocks'],
+     });
+    if (!product) {
+      throw new NotFoundException(`Product ${id} not found`);
+    }
+    return product;
   }
 
   async update(id: number, data: Partial<Product>): Promise<Product> {
-    await this.productRepository.update(id, data);
-    return this.productRepository.findOneBy({ id });
+    const product = await this.findOne(id); 
+    Object.assign(product, data);
+    return this.productRepository.save(product);
   }
 
   async remove(id: number): Promise<boolean> {
